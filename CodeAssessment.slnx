@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="CodeAssessment.API/CodeAssessment.API.csproj" />
+  <Project Path="CodeAssessment.Database/CodeAssessment.Database.csproj" />
+  <Project Path="CodeAssessment.Lib/CodeAssessment.Lib.csproj" />
+  <Project Path="CodeAssessment.Lib.Tests/CodeAssessment.Lib.Tests.csproj" />
+</Solution>

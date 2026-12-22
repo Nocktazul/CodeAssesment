@@ -1,0 +1,15 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+.git
+.vs
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/TestResults
+**/*.user
+**/*.suo
+

@@ -1,0 +1,10 @@
+.stock-adjust-form { display: grid; gap: 10px; }
+.stock-adjust-form label { color: #555762; font-size: 12px; font-weight: 600; }
+.stock-adjust-form input { box-sizing: border-box; width: 100%; height: 38px; padding: 0 10px; border: 1px solid #e3e5e9; border-radius: 6px; font: inherit; font-size: 13px; }
+.stock-adjust-form input[type=number] { text-align: right; }
+.stock-adjust-error { margin: 0; color: #b24640; font-size: 12px; }
+.stock-adjust-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 10px; }
+.stock-adjust-actions button { min-height: 36px; padding: 0 13px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.stock-adjust-actions .cancel-button { border: 1px solid #e3e5e9; background: white; color: #62646e; }
+.stock-adjust-actions .save-button { border: 0; background: #6255d7; color: white; }
+.stock-adjust-actions .save-button:disabled { opacity: .6; cursor: default; }

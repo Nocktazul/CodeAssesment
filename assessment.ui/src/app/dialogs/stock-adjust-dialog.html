@@ -1,0 +1,15 @@
+<p-dialog [header]="action === 'increment' ? 'Increment stock' : 'Decrement stock'" [(visible)]="visible"
+  [modal]="true" [draggable]="false" [resizable]="false" [style]="{ width: 'min(380px, calc(100vw - 32px))' }"
+  (onHide)="cancelled.emit()">
+  <form class="stock-adjust-form" (ngSubmit)="apply()">
+    <label for="stock-quantity">Quantity to {{ action === 'increment' ? 'add' : 'remove' }} for {{ product.description }}</label>
+    <input id="stock-quantity" name="quantity" type="number" min="1" step="1" required [(ngModel)]="quantity" />
+    @if (error) { <p class="stock-adjust-error" role="alert">{{ error }}</p> }
+    <div class="stock-adjust-actions">
+      <button type="button" class="cancel-button" (click)="visible = false; cancelled.emit()">Cancel</button>
+      <button type="submit" class="save-button" [disabled]="saving || quantity < 1">
+        {{ saving ? 'Saving…' : 'Confirm' }}
+      </button>
+    </div>
+  </form>
+</p-dialog>

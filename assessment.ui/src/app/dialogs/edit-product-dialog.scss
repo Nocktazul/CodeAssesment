@@ -1,0 +1,16 @@
+.dialog-description { margin: -5px 0 20px; color: #858893; font-size: 13px; }
+.product-form { display: grid; gap: 9px; }
+label { color: #555762; font-size: 12px; font-weight: 600; }
+input:not([type=checkbox]) { box-sizing: border-box; width: 100%; height: 38px; padding: 0 10px; border: 1px solid #e3e5e9; border-radius: 6px; color: #292a33; font: inherit; font-size: 13px; }
+input[type=number] { text-align: right; }
+input:focus { outline: 2px solid #6255d733; border-color: #6255d7; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 7px; }
+.form-field { display: grid; gap: 9px; }
+.checkbox-field { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.checkbox-field input { accent-color: #6255d7; }
+.form-error { margin: 3px 0 0; color: #b24640; font-size: 12px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 17px; }
+.dialog-actions button { min-height: 36px; padding: 0 13px; border-radius: 6px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.cancel-button { border: 1px solid #e3e5e9; background: white; color: #62646e; }
+.save-button { border: 0; background: #6255d7; color: white; }
+.save-button:disabled { opacity: .6; cursor: default; }

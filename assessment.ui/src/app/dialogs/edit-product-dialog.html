@@ -1,0 +1,29 @@
+<p-dialog [header]="product ? 'Edit product' : 'Add product'" [(visible)]="visible" [modal]="true" [draggable]="false"
+  [resizable]="false" [style]="{ width: 'min(460px, calc(100vw - 32px))' }" (onHide)="cancelled.emit()">
+  <p class="dialog-description">{{ product ? 'Update the product details in your catalogue.' : 'Add a new product to your catalogue.' }}</p>
+  <form #productForm="ngForm" (ngSubmit)="save()" class="product-form">
+    <label for="product-description">Product name</label>
+    <input id="product-description" name="description" [(ngModel)]="form.description" required maxlength="200" />
+    <div class="form-row">
+      <div class="form-field">
+        <label for="product-price">Price (€)</label>
+        <input id="product-price" name="price" type="number" min="0" step="0.01" [(ngModel)]="form.price" />
+      </div>
+      <div class="form-field">
+        <label for="product-stock">Stock</label>
+        <input id="product-stock" name="stock" type="number" min="0" step="1" [(ngModel)]="form.stock" required />
+      </div>
+    </div>
+    <label class="checkbox-field">
+      <input name="allowNegativeStock" type="checkbox" [(ngModel)]="form.allowNegativeStock" />
+      Allow negative stock
+    </label>
+    @if (error) { <p class="form-error" role="alert">{{ error }}</p> }
+    <div class="dialog-actions">
+      <button type="button" class="cancel-button" (click)="visible = false; cancelled.emit()">Cancel</button>
+      <button type="submit" class="save-button" [disabled]="productForm.invalid || saving">
+        {{ saving ? 'Saving…' : product ? 'Save changes' : 'Add product' }}
+      </button>
+    </div>
+  </form>
+</p-dialog>

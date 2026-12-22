@@ -1,0 +1,143 @@
+<main class="workspace">
+  <aside class="sidebar">
+    <a class="brand" href="#inicio" aria-label="Code Assessment home">
+      <span class="brand-mark">CA.</span>
+      <span>Code assessment<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="nav-label">Workspace</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-item" href="#visao-geral"><span class="nav-icon">◫</span> Overview</a>
+      <a class="nav-item active" href="#produtos"><span class="nav-icon">▦</span> Products</a>
+      <a class="nav-item" href="#encomendas"><span class="nav-icon">↗</span> Orders</a>
+      <a class="nav-item" href="#clientes"><span class="nav-icon">♙</span> Customers</a>
+      <a class="nav-item" href="#relatorios"><span class="nav-icon">▤</span> Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <span class="help-spark">✳</span><strong>Need a hand?</strong>
+        <p>We're here whenever you need us.</p><a href="mailto:suporte@norte.pt">Contact support <span>↗</span></a>
+      </div>
+      <button class="profile" type="button" aria-label="Diocleciano Paulino's profile">
+        <span class="profile-avatar">DP</span><span class="profile-copy"><strong>Diocleciano
+            Paulino</strong><small>Administrator</small></span><span class="profile-more">···</span>
+      </button>
+    </div>
+  </aside>
+
+  <section class="main-panel" id="produtos">
+    <header class="topbar">
+      <div class="breadcrumbs"><span>Store</span><span class="crumb-sep">/</span><strong>Products</strong></div>
+      <div class="top-actions"><span class="store-status"><i></i> Store online</span><button class="icon-button"
+          type="button" aria-label="Notifications">♧<b></b></button><span class="top-avatar">DP</span></div>
+    </header>
+
+    <div class="page-content">
+      <section class="intro-row">
+        <div>
+          <div class="eyebrow">YOUR STORE, ALL IN ONE PLACE</div>
+          <h1>Products</h1>
+          <p class="subtitle">Manage your catalogue and see what your customers love.</p>
+        </div>
+        <button class="primary-button" type="button" (click)="openCreateProductDialog()"><span>＋</span> Add
+          product</button>
+      </section>
+
+      <section class="catalog-card">
+        <div class="catalog-heading">
+          <div>
+            <h2>Your catalogue</h2>
+            <p>An overview of every product in your store.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input #searchInput type="search" placeholder="Search products..." [value]="searchTerm"
+              (input)="onSearchChange(searchInput.value)" />
+          </label>
+          <div class="stock-range-filter" aria-label="Filter by stock level">
+            <span>Stock level</span>
+            <input #stockMinInput type="number" min="0" step="1" aria-label="Minimum stock" placeholder="Min"
+              [value]="stockMin ?? ''" (input)="onStockLevelChange(stockMinInput.value, stockMaxInput.value)" />
+            <span class="range-separator">to</span>
+            <input #stockMaxInput type="number" min="0" step="1" aria-label="Maximum stock" placeholder="Max"
+              [value]="stockMax ?? ''" (input)="onStockLevelChange(stockMinInput.value, stockMaxInput.value)" />
+          </div>
+        </div>
+
+        @if (loadError$$()) {
+        <div class="api-error" role="alert">{{ loadError$$() }}</div>
+        }
+
+        <p-table [value]="products$$()" [paginator]="true"
+          [rows]="6" [rowHover]="true" [tableStyle]="{ 'min-width': '690px' }" styleClass="product-table">
+          <ng-template #header>
+            <tr>
+              <th>PRODUCT</th>
+              <th>PRODUCT ID</th>
+              <th class="text-end">PRICE</th>
+              <th class="text-end">STOCK</th>
+              <th class="text-center">LAST UPDATED</th>
+              <th><span class="sr-only">Actions</span></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-product>
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <span class="product-art lilac">
+                    {{ productInitials(product.description)}}
+                  </span>
+                  <span>
+                    <strong>
+                      {{ product.description }}
+                    </strong>
+                    <small>Product {{ product.id}}</small>
+                  </span>
+                </div>
+              </td>
+              <td>
+                <span class="category-label">#{{ product.id }}</span>
+              </td>
+              <td class="text-end">
+                <strong class="price">{{ formatPrice(product.price) }}</strong>
+              </td>
+              <td class="text-end stock-cell">
+                <small>{{ product.stock }} units</small>
+                <span class="stock-badge" [class.stock-ok]="stockState(product.stock) === 'In stock'"
+                  [class.stock-low]="stockState(product.stock) === 'Low stock'"
+                  [class.stock-out]="stockState(product.stock) === 'Out of stock'">
+                  {{ stockState(product.stock) }}
+                </span>
+              </td>
+              <td class="text-center">{{ formatDate(product.lastUpdateUTC) }}</td>
+              <td>
+                <button class="row-menu" type="button" [attr.aria-label]="'More options for ' + product.description"
+                  (click)="toggleProductMenu(product, $event, rowMenu)">···</button>
+                <p-menu #rowMenu [popup]="true" [model]="productMenuItems" appendTo="body" />
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr>
+              <td class="empty-state" colspan="6">{{ loadError$$() || 'No products found.' }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
+
+      </section>
+      @if (productDialogOpen$$()) {
+      <app-edit-product-dialog [product]="editingProduct$$()" (saved)="onProductSaved($event)"
+        (cancelled)="productDialogOpen$$.set(false); editingProduct$$.set(null)" />
+      }
+      @if (stockAdjustment$$(); as stockAdjustment) {
+        <app-stock-adjust-dialog [product]="stockAdjustment.product" [action]="stockAdjustment.action"
+          (saved)="onStockSaved()" (cancelled)="stockAdjustment$$.set(null)" />
+      }
+      <footer class="page-footer"><span>© 2026 Code Assessment</span><span>Built to help you grow <b>♥</b></span>
+      </footer>
+    </div>
+  </section>
+</main>
